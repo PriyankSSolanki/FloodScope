@@ -4,7 +4,7 @@ Inspection date: 2026-12-29
 
 ## Scope and sources
 
-This inspection covers the HydroShare files already present in the workspace under `InHouse_samples/` and `Sen1Flood11_samples/`. It does not claim to profile or download the complete HydroShare resource. The resource page describes a 1.1 MB published CSV content resource and labels it CC BY 4.0. Its abstract describes 466 Sen1Floods11 chips, while its embedded README says 446; this count needs resolution against the actual resource files before making dataset-wide claims. [HydroShare resource](https://www.hydroshare.org/resource/fb2fb1e511f7456c8379912db441845a/)
+The complete public HydroShare BagIt resource was downloaded to the ignored `data/raw/` directory and inspected. It contains 100 CSV files (50 per source directory), 25,000 pixel rows, and HydroShare metadata sidecars. SHA-256 comparisons confirm all 100 workspace CSV files match the downloaded resource files. This is the complete downloadable HydroShare resource, but it is still a sampled table: it is not the underlying collection of all source imagery chips. The resource page abstract describes 466 Sen1Floods11 chips, while its embedded README says 446; only 50 Sen1Floods11 CSV sample files are present in this resource. Do not treat the abstract/README source-chip counts as the row or file count of the downloaded resource. [HydroShare resource](https://www.hydroshare.org/resource/fb2fb1e511f7456c8379912db441845a/)
 
 ## What is in the workspace
 
@@ -13,6 +13,7 @@ This inspection covers the HydroShare files already present in the workspace und
 - The CSVs total about 1.18 MB (617,352 bytes in `InHouse_samples`, 566,003 bytes in `Sen1Flood11_samples`). Each has two HydroShare XML sidecars, a metadata file and a resource map.
 - Every inspected metadata sidecar describes 250 data rows. A representative sidecar records the CC BY license.
 - This is a sampled, tabular pixel dataset. It contains no raster arrays, pixel coordinates, CRS, affine transform, or complete masks. It cannot directly support GeoTIFF prediction output or spatially rendered false-positive/false-negative maps.
+- The downloaded ZIP is 631,273 bytes; its extracted resource has 307 files and 2,072,465 bytes. The sample CSV files in the workspace are byte-for-byte identical to the 100 CSV files in the complete HydroShare resource.
 
 ## Actual CSV schemas
 

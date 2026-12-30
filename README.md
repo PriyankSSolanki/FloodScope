@@ -6,7 +6,7 @@ FloodScope is a staged, reproducible benchmark for flood classification from tab
 
 Stages 1 and 2 implement schema-aware loading, validation, deterministic features, and descriptive EDA. The grouped Otsu and Random Forest benchmark and tabular error analysis are also implemented for the local `InHouse_samples/` and `Sen1Flood11_samples/` CSV folders. These are sampled pixel observations, not complete satellite scenes. They contain no spatial coordinates, CRS, raster transform, or complete masks, so this project does not create georeferenced prediction maps from this input.
 
-The initial inspection and current constraints are documented in [INITIAL_DATASET_INSPECTION.md](INITIAL_DATASET_INSPECTION.md). Source CSV folders are intentionally ignored by Git; obtain the source data separately and place both folders in the project root before profiling.
+The initial inspection and current constraints are documented in [INITIAL_DATASET_INSPECTION.md](INITIAL_DATASET_INSPECTION.md). The downloader fetches the complete HydroShare resource into ignored `data/raw/`; raw CSVs and extracted source data are not committed.
 
 ## Setup and run
 
@@ -15,20 +15,20 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
 $env:PYTHONPATH = "src"
-python scripts/profile_dataset.py --root . --output outputs/reports/dataset-profile.json
+python scripts/download_hydroshare.py
+$dataset = "data/raw/hydroshare-resource/fb2fb1e511f7456c8379912db441845a/data/contents"
+python scripts/profile_dataset.py --root $dataset --output outputs/reports/dataset-profile.json
+python scripts/run_eda.py --root $dataset --output outputs/eda
+python scripts/run_benchmark.py --root $dataset --config configs/default.json --output outputs
+python scripts/run_error_analysis.py --predictions outputs/predictions/test_predictions.csv --benchmark outputs/metrics/benchmark.json --output outputs/analysis
 python -m unittest discover -s tests -v
 ```
 
-The loader validates each source's actual schema, numeric finiteness, binary labels, event and chip identifiers, and duplicate rows. Its profile reports class counts, source and group counts, and feature summaries. It fails on unexpected columns so source schema changes are visible.
+The downloader stores the BagIt archive and extracted files beneath ignored `data/raw/`. The loader validates each source's actual schema, numeric finiteness, binary labels, event and chip identifiers, and duplicate rows. Its profile reports class counts, source and group counts, and feature summaries. It fails on unexpected columns so source schema changes are visible.
 
 The EDA command writes class balance, class-conditioned VV/VH/HAND histograms and box plots, a feature correlation heatmap, an IQR outlier summary, and source-specific descriptive statistics. Engineered VV/VH features include the dB difference and the linear power ratio computed as `10 ** ((VV_db - VH_db) / 10)`; raw dB values are not divided.
 
 ```powershell
-python scripts/run_eda.py --root . --output outputs/eda
-python scripts/run_benchmark.py --root . --config configs/default.json --output outputs
-python scripts/run_error_analysis.py --predictions outputs/predictions/test_predictions.csv --benchmark outputs/metrics/benchmark.json --output outputs/analysis
-```
-
 ## Implemented stages and next work
 
 Dataset inspection, schema-aware loading, EDA, deterministic features, training-fitted Otsu baselines, validation-selected Random Forest experiments, group-held-out evaluation, and tabular error analysis are implemented. Automated tests cover loading, feature construction, split grouping, model persistence, metrics, and error summaries.
@@ -39,7 +39,7 @@ The reported metrics below are calculated from actual model predictions on the h
 
 ## Initial grouped benchmark results
 
-These are actual predictions from the 25,000-row workspace sample snapshot, not metrics copied from the source description. The split contains 14,250 training rows, 3,000 validation rows, and 7,750 held-out test rows. All rows from an in-house `case_id` or a Sen1Floods11 `chip_id` stay in one partition. Training uses cases 95/96/97 and 35 Sen1 chips; validation uses case 99 and eight chips; test uses case 98 and seven chips. Otsu thresholds and direction are fit from training rows only. Random Forest hyperparameters are selected on validation water-class F1; the test partition is not used for selection.
+These are actual predictions from the complete downloadable HydroShare resource (100 sample CSVs, 25,000 pixel rows), not metrics copied from the source description. The split contains 14,250 training rows, 3,000 validation rows, and 7,750 held-out test rows. All rows from an in-house `case_id` or a Sen1Floods11 `chip_id` stay in one partition. Training uses cases 95/96/97 and 35 Sen1 chips; validation uses case 99 and eight chips; test uses case 98 and seven chips. Otsu thresholds and direction are fit from training rows only. Random Forest hyperparameters are selected on validation water-class F1; the test partition is not used for selection.
 
 | Test method | Water IoU | Water F1 | Water precision | Water recall | Accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: |
