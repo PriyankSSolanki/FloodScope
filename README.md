@@ -1,10 +1,10 @@
 # FloodScope
 
-FloodScope is a staged, reproducible benchmark for flood classification from tabular Sentinel-1 VV/VH backscatter and HAND samples. The selected initial source is HydroShare's [Flood Mapping Training Samples from Sentinel-1 and HAND](https://www.hydroshare.org/resource/fb2fb1e511f7456c8379912db441845a/) (CC BY 4.0).
+FloodScope is a reproducible flood classification project with a tabular HydroShare benchmark and a georeferenced Sen1Floods11 raster benchmark. The tabular source is HydroShare's [Flood Mapping Training Samples from Sentinel-1 and HAND](https://www.hydroshare.org/resource/fb2fb1e511f7456c8379912db441845a/) (CC BY 4.0); raster scenes and hand labels come from the official [Sen1Floods11 dataset](https://github.com/cloudtostreet/Sen1Floods11) (CC BY 4.0).
 
 ## Current stage
 
-Stages 1 and 2 implement schema-aware loading, validation, deterministic features, and descriptive EDA. The grouped Otsu and Random Forest benchmark and tabular error analysis are also implemented for the local `InHouse_samples/` and `Sen1Flood11_samples/` CSV folders. These are sampled pixel observations, not complete satellite scenes. They contain no spatial coordinates, CRS, raster transform, or complete masks, so this project does not create georeferenced prediction maps from this input.
+FloodScope includes schema-aware loading, validation, deterministic features, EDA, group-held-out Otsu and Random Forest benchmarks, tabular error analysis, paired GeoTIFF validation, country-held-out raster evaluation, and georeferenced prediction and error products. HydroShare's CSV samples remain tabular observations; the raster maps are made from the separate Sen1Floods11 scene files.
 
 The initial inspection and current constraints are documented in [INITIAL_DATASET_INSPECTION.md](INITIAL_DATASET_INSPECTION.md). The downloader fetches the complete HydroShare resource into ignored `data/raw/`; raw CSVs and extracted source data are not committed.
 
@@ -21,6 +21,8 @@ python scripts/profile_dataset.py --root $dataset --output outputs/reports/datas
 python scripts/run_eda.py --root $dataset --output outputs/eda
 python scripts/run_benchmark.py --root $dataset --config configs/default.json --output outputs
 python scripts/run_error_analysis.py --predictions outputs/predictions/test_predictions.csv --benchmark outputs/metrics/benchmark.json --output outputs/analysis
+python scripts/download_sen1floods11_sample.py
+python scripts/run_geospatial_benchmark.py
 python -m unittest discover -s tests -v
 ```
 
@@ -29,11 +31,27 @@ The downloader stores the BagIt archive and extracted files beneath ignored `dat
 The EDA command writes class balance, class-conditioned VV/VH/HAND histograms and box plots, a feature correlation heatmap, an IQR outlier summary, and source-specific descriptive statistics. Engineered VV/VH features include the dB difference and the linear power ratio computed as `10 ** ((VV_db - VH_db) / 10)`; raw dB values are not divided.
 
 ```powershell
-## Implemented stages and next work
+## Raster benchmark
 
-Dataset inspection, schema-aware loading, EDA, deterministic features, training-fitted Otsu baselines, validation-selected Random Forest experiments, group-held-out evaluation, and tabular error analysis are implemented. Automated tests cover loading, feature construction, split grouping, model persistence, metrics, and error summaries.
+The downloader uses the official Sen1Floods11 v1.1 split manifests and fetches a reproducible subset of complete S1Hand and LabelHand GeoTIFF pairs. By default, it selects up to four training chips from each of eight training countries, eight validation chips from Paraguay, and eight test chips from the USA. Country groups are disjoint. Training pixels are sampled by class and chip; the validation country selects the Random Forest settings; all valid pixels from test scenes are scored. Otsu thresholds are fit using training scenes only.
 
-The next extension is raster integration. It requires original Sentinel-1 imagery and complete masks with CRS and transform metadata. Until those spatial inputs are available, FloodScope does not claim to produce georeferenced maps or verified geographic holdouts.
+The raster model uses VV, VH, their dB difference, and the corresponding linear power ratio. The source S1Hand rasters contain no HAND layer. The tool writes per-scene ground truth, Random Forest prediction, false-positive, false-negative, and confusion-code GeoTIFFs, preserving each source grid's CRS, transform, and dimensions. Label nodata is encoded as 255 in output layers. It also saves scene comparison figures, a fitted model, preprocessing/configuration metadata, and aggregate/per-scene metrics under ignored `outputs/geospatial/`.
+
+The selected chip sample is recorded at `data/raw/sen1floods11/chip_manifest.json`. Raw satellite scenes, labels, and fitted models are intentionally excluded from Git; users can recreate them with the downloader command above.
+
+### Country-held-out raster results
+
+These are actual predictions from the selected official Sen1Floods11 raster chips. The run used 32 training chips, 8 Paraguay validation chips, and 8 USA test chips, with 7,389,373, 2,089,590, and 2,096,843 valid pixels in each partition. The Random Forest fit used 115,876 class-balanced sampled training pixels. The held-out USA results show substantial domain shift: the Random Forest water F1 fell from 0.4608 on Paraguay validation to 0.1978 on USA test scenes.
+
+| Test method | Water IoU | Water F1 | Water precision | Water recall |
+| --- | ---: | ---: | ---: | ---: |
+| Otsu VV | 0.2090 | 0.3457 | 0.2172 | 0.8460 |
+| Otsu VH | 0.4286 | 0.6000 | 0.4826 | 0.7931 |
+| Raster Random Forest | 0.1098 | 0.1978 | 0.1107 | 0.9314 |
+
+The selected raster Random Forest parameters were 150 trees, maximum depth 20, and minimum leaf size 2. Its weak USA result is retained as measured and signals poor transfer to this held-out country; it should not be presented as a production-ready water map. The sample is small relative to the full Sen1Floods11 collection and does not establish performance across all flood events. Detailed scores, per-scene metrics, selected parameters, and inference times are in [`outputs/geospatial/geospatial_benchmark.json`](outputs/geospatial/geospatial_benchmark.json).
+
+The run also writes one four-panel comparison figure per test chip beneath `outputs/geospatial/maps/`. These generated figures are kept local with the raster outputs.
 
 The reported metrics below are calculated from actual model predictions on the held-out groups.
 
@@ -63,4 +81,5 @@ Model B had the highest aggregate test water F1 in this run. That is a result fo
 
 ![Model C water F1 by held-out group](outputs/analysis/model_c_group_water_f1.png)
 
-The error analysis found 1,160 false positives and 1,077 false negatives among Model C's 7,750 test predictions. These are tabular sample-level errors; no spatial false-positive/false-negative maps are available without coordinates and full masks.
+The tabular error analysis found 1,160 false positives and 1,077 false negatives among Model C's 7,750 test predictions. The raster benchmark additionally creates georeferenced false-positive and false-negative layers for every held-out scene.
+
