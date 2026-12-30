@@ -1,0 +1,1005 @@
+{
+  "data_source": "Official Sen1Floods11 v1.1 HandLabeled S1Hand and LabelHand GeoTIFFs",
+  "training_country_groups": [
+    "Ghana",
+    "India",
+    "Mekong",
+    "Nigeria",
+    "Pakistan",
+    "Somalia",
+    "Spain",
+    "Sri-Lanka"
+  ],
+  "validation_country_groups": [
+    "Paraguay"
+  ],
+  "test_country_groups": [
+    "USA"
+  ],
+  "chip_counts": {
+    "train": 32,
+    "validation": 8,
+    "test": 8
+  },
+  "valid_pixel_counts": {
+    "train_scenes": 7389373,
+    "validation_scenes": 2089590,
+    "test_scenes": 2096843,
+    "rf_training_sample_rows": 115876
+  },
+  "labels": {
+    "water": 1,
+    "non_water": 0,
+    "nodata": -1
+  },
+  "validation": {
+    "Otsu_VV": {
+      "row_count": 2089590,
+      "accuracy": 0.8891524174598845,
+      "water": {
+        "iou": 0.13953177356920493,
+        "f1": 0.2448931689410783,
+        "precision": 0.5365407690989087,
+        "recall": 0.15865372430747396
+      },
+      "background": {
+        "iou": 0.8871234826001569,
+        "f1": 0.9401859399023973,
+        "precision": 0.9013748362288112,
+        "recall": 0.9824896591625433
+      },
+      "macro_f1": 0.5925395544217378,
+      "weighted_f1": 0.8614121128918715,
+      "confusion_matrix_labels_0_1": [
+        [
+          1820404,
+          32444
+        ],
+        [
+          199182,
+          37560
+        ]
+      ]
+    },
+    "Otsu_VH": {
+      "row_count": 2089590,
+      "accuracy": 0.9062916648720563,
+      "water": {
+        "iou": 0.33236729141166,
+        "f1": 0.4989124148484802,
+        "precision": 0.6328620027007376,
+        "recall": 0.41176048187478353
+      },
+      "background": {
+        "iou": 0.9017061817400553,
+        "f1": 0.9483128260276221,
+        "precision": 0.9280512389708807,
+        "recall": 0.9694788779219882
+      },
+      "macro_f1": 0.7236126204380512,
+      "weighted_f1": 0.8973975976127789,
+      "confusion_matrix_labels_0_1": [
+        [
+          1796297,
+          56551
+        ],
+        [
+          139261,
+          97481
+        ]
+      ]
+    },
+    "Raster_RF": {
+      "row_count": 2089590,
+      "accuracy": 0.7986648098430793,
+      "water": {
+        "iou": 0.2993874961281362,
+        "f1": 0.4608132632032235,
+        "precision": 0.3307649000408447,
+        "recall": 0.75938363281547
+      },
+      "background": {
+        "iou": 0.7797123486500241,
+        "f1": 0.8762228898860696,
+        "precision": 0.96315556624935,
+        "recall": 0.8036838423875029
+      },
+      "macro_f1": 0.6685180765446466,
+      "weighted_f1": 0.8291586783229637,
+      "confusion_matrix_labels_0_1": [
+        [
+          1489104,
+          363744
+        ],
+        [
+          56964,
+          179778
+        ]
+      ]
+    }
+  },
+  "test": {
+    "Otsu_VV": {
+      "metrics": {
+        "row_count": 2096843,
+        "accuracy": 0.8848678704128063,
+        "water": {
+          "iou": 0.2089559085666352,
+          "f1": 0.3456799492619676,
+          "precision": 0.2172172888203095,
+          "recall": 0.8460140361118113
+        },
+        "background": {
+          "iou": 0.8812566002302917,
+          "f1": 0.9368808062891727,
+          "precision": 0.9935633456184501,
+          "recall": 0.8863166632533023
+        },
+        "macro_f1": 0.6412803777755701,
+        "weighted_f1": 0.915628405894799,
+        "confusion_matrix_labels_0_1": [
+          [
+            1791659,
+            229807
+          ],
+          [
+            11607,
+            63770
+          ]
+        ]
+      },
+      "inference_seconds_total": 0.010179799999605166
+    },
+    "Otsu_VH": {
+      "metrics": {
+        "row_count": 2096843,
+        "accuracy": 0.9619923856960202,
+        "water": {
+          "iou": 0.4286123976541103,
+          "f1": 0.6000401485496336,
+          "precision": 0.4825682297006046,
+          "recall": 0.7931066505698025
+        },
+        "background": {
+          "iou": 0.9608769693200154,
+          "f1": 0.9800481971627463,
+          "precision": 0.9920956329575865,
+          "recall": 0.968289845092621
+        },
+        "macro_f1": 0.79004417285619,
+        "weighted_f1": 0.9663877244042657,
+        "confusion_matrix_labels_0_1": [
+          [
+            1957365,
+            64101
+          ],
+          [
+            15595,
+            59782
+          ]
+        ]
+      },
+      "inference_seconds_total": 0.009593700004188577
+    },
+    "Raster_RF": {
+      "metrics": {
+        "row_count": 2096843,
+        "accuracy": 0.7284508186831345,
+        "water": {
+          "iou": 0.10976931074647633,
+          "f1": 0.19782365521108347,
+          "precision": 0.11066347013178614,
+          "recall": 0.9314379717951099
+        },
+        "background": {
+          "iou": 0.7190434977405886,
+          "f1": 0.8365623076852422,
+          "precision": 0.996466097650037,
+          "recall": 0.720881775899273
+        },
+        "macro_f1": 0.5171929814481628,
+        "weighted_f1": 0.8136010256972515,
+        "confusion_matrix_labels_0_1": [
+          [
+            1457238,
+            564228
+          ],
+          [
+            5168,
+            70209
+          ]
+        ]
+      },
+      "inference_seconds_total": 12.632206899997982
+    }
+  },
+  "otsu_models": {
+    "VV": {
+      "polarization": "VV",
+      "threshold": -14.80201793462038,
+      "direction": "less",
+      "training_direction_f1": 0.7378015567620755,
+      "bins": 256
+    },
+    "VH": {
+      "polarization": "VH",
+      "threshold": -23.380220144987106,
+      "direction": "less",
+      "training_direction_f1": 0.7689962432274263,
+      "bins": 256
+    }
+  },
+  "random_forest": {
+    "features": [
+      "VV_db",
+      "VH_db",
+      "vv_vh_db_difference",
+      "vv_vh_linear_power_ratio"
+    ],
+    "selected_parameters": {
+      "n_estimators": 150,
+      "max_depth": 20,
+      "min_samples_leaf": 2
+    },
+    "validation_water_f1": 0.4608132632032235,
+    "feature_importances": {
+      "VV_db": 0.29120955759520556,
+      "VH_db": 0.4821695683933549,
+      "vv_vh_db_difference": 0.11349003092895005,
+      "vv_vh_linear_power_ratio": 0.11313084308248945
+    }
+  },
+  "per_test_scene": {
+    "USA_905409": {
+      "Otsu_VV": {
+        "row_count": 262099,
+        "accuracy": 0.8777408536469045,
+        "water": {
+          "iou": 0.5710709839774051,
+          "f1": 0.7269830450711425,
+          "precision": 0.5852022550512325,
+          "recall": 0.9594305889760947
+        },
+        "background": {
+          "iou": 0.8539710895204069,
+          "f1": 0.9212345266304187,
+          "precision": 0.9904649146916426,
+          "recall": 0.8610498456109396
+        },
+        "macro_f1": 0.8241087858507806,
+        "weighted_f1": 0.8882783511757381,
+        "confusion_matrix_labels_0_1": [
+          [
+            187392,
+            30240
+          ],
+          [
+            1804,
+            42663
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262099,
+        "accuracy": 0.9755855611810804,
+        "water": {
+          "iou": 0.8658181131917213,
+          "f1": 0.9280841546881848,
+          "precision": 0.9276150251617541,
+          "recall": 0.9285537589673241
+        },
+        "background": {
+          "iou": 0.9710202029808568,
+          "f1": 0.9852970573435443,
+          "precision": 0.9853989438707276,
+          "recall": 0.9851951918835465
+        },
+        "macro_f1": 0.9566906060158646,
+        "weighted_f1": 0.9755904726470142,
+        "confusion_matrix_labels_0_1": [
+          [
+            214410,
+            3222
+          ],
+          [
+            3177,
+            41290
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262099,
+        "accuracy": 0.791113281622593,
+        "water": {
+          "iou": 0.44266183461769465,
+          "f1": 0.6136737300394448,
+          "precision": 0.4471362467866324,
+          "recall": 0.9778937189376391
+        },
+        "background": {
+          "iou": 0.7495643025409967,
+          "f1": 0.8568582491679325,
+          "precision": 0.9940369671638893,
+          "recall": 0.7529499338332598
+        },
+        "macro_f1": 0.7352659896036886,
+        "weighted_f1": 0.815600228297626,
+        "confusion_matrix_labels_0_1": [
+          [
+            163866,
+            53766
+          ],
+          [
+            983,
+            43484
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_905409_ground_truth.tif",
+        "prediction": "predictions/USA_905409_rf.tif",
+        "false_positive": "false_positive/USA_905409_false_positive.tif",
+        "false_negative": "false_negative/USA_905409_false_negative.tif",
+        "comparison": "comparison/USA_905409_comparison.tif"
+      }
+    },
+    "USA_430764": {
+      "Otsu_VV": {
+        "row_count": 262137,
+        "accuracy": 0.9294109568660662,
+        "water": {
+          "iou": 0.34046193327630453,
+          "f1": 0.5079770261646458,
+          "precision": 0.4308719382922098,
+          "recall": 0.6186929205259408
+        },
+        "background": {
+          "iou": 0.926741492962765,
+          "f1": 0.9619780301068905,
+          "precision": 0.9754675623416456,
+          "recall": 0.9488564966071877
+        },
+        "macro_f1": 0.7349775281357682,
+        "weighted_f1": 0.9352388765350395,
+        "confusion_matrix_labels_0_1": [
+          [
+            234081,
+            12617
+          ],
+          [
+            5887,
+            9552
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262137,
+        "accuracy": 0.9453911504289741,
+        "water": {
+          "iou": 0.3948425280067639,
+          "f1": 0.5661463858160327,
+          "precision": 0.5320118478013215,
+          "recall": 0.6049614612345359
+        },
+        "background": {
+          "iou": 0.943373536869504,
+          "f1": 0.9708617710099556,
+          "precision": 0.9750634759036884,
+          "recall": 0.9666961223844539
+        },
+        "macro_f1": 0.7685040784129942,
+        "weighted_f1": 0.9470253769411712,
+        "confusion_matrix_labels_0_1": [
+          [
+            238482,
+            8216
+          ],
+          [
+            6099,
+            9340
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262137,
+        "accuracy": 0.7300800726337755,
+        "water": {
+          "iou": 0.16228407705149,
+          "f1": 0.2792502801263115,
+          "precision": 0.1656815462160496,
+          "recall": 0.8878165684305979
+        },
+        "background": {
+          "iou": 0.7151873767258383,
+          "f1": 0.8339466421343146,
+          "precision": 0.9903459193115057,
+          "recall": 0.7202085140536202
+        },
+        "macro_f1": 0.556598461130313,
+        "weighted_f1": 0.8012768658988287,
+        "confusion_matrix_labels_0_1": [
+          [
+            177674,
+            69024
+          ],
+          [
+            1732,
+            13707
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_430764_ground_truth.tif",
+        "prediction": "predictions/USA_430764_rf.tif",
+        "false_positive": "false_positive/USA_430764_false_positive.tif",
+        "false_negative": "false_negative/USA_430764_false_negative.tif",
+        "comparison": "comparison/USA_430764_comparison.tif"
+      }
+    },
+    "USA_350244": {
+      "Otsu_VV": {
+        "row_count": 262120,
+        "accuracy": 0.8875324278956204,
+        "water": {
+          "iou": 0.02503555246882958,
+          "f1": 0.04884816416080532,
+          "precision": 0.025480494126359016,
+          "recall": 0.5891050583657588
+        },
+        "background": {
+          "iou": 0.8872066818945298,
+          "f1": 0.940232662809227,
+          "precision": 0.9977281626084824,
+          "recall": 0.8890026261813023
+        },
+        "macro_f1": 0.49454041348501615,
+        "weighted_f1": 0.9358627975537592,
+        "confusion_matrix_labels_0_1": [
+          [
+            231883,
+            28952
+          ],
+          [
+            528,
+            757
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262120,
+        "accuracy": 0.9734625362429422,
+        "water": {
+          "iou": 0.061901550910316926,
+          "f1": 0.11658623317246634,
+          "precision": 0.06966155714068903,
+          "recall": 0.35719844357976654
+        },
+        "background": {
+          "iou": 0.9734159848047664,
+          "f1": 0.9865289349027627,
+          "precision": 0.9967675154873576,
+          "recall": 0.9764985527249027
+        },
+        "macro_f1": 0.5515575840376146,
+        "weighted_f1": 0.9822641845146831,
+        "confusion_matrix_labels_0_1": [
+          [
+            254705,
+            6130
+          ],
+          [
+            826,
+            459
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262120,
+        "accuracy": 0.7479513200061041,
+        "water": {
+          "iou": 0.014307880523975771,
+          "f1": 0.028212105611531955,
+          "precision": 0.014377811094452773,
+          "recall": 0.7463035019455253
+        },
+        "background": {
+          "iou": 0.7470257810316242,
+          "f1": 0.8551972033183198,
+          "precision": 0.9983317981782827,
+          "recall": 0.7479594379588629
+        },
+        "macro_f1": 0.4417046544649259,
+        "weighted_f1": 0.8511430454877338,
+        "confusion_matrix_labels_0_1": [
+          [
+            195094,
+            65741
+          ],
+          [
+            326,
+            959
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_350244_ground_truth.tif",
+        "prediction": "predictions/USA_350244_rf.tif",
+        "false_positive": "false_positive/USA_350244_false_positive.tif",
+        "false_negative": "false_negative/USA_350244_false_negative.tif",
+        "comparison": "comparison/USA_350244_comparison.tif"
+      }
+    },
+    "USA_527077": {
+      "Otsu_VV": {
+        "row_count": 262127,
+        "accuracy": 0.858827972700256,
+        "water": {
+          "iou": 0.03343345957946977,
+          "f1": 0.06470365221786933,
+          "precision": 0.03375616445581371,
+          "recall": 0.7776427703523694
+        },
+        "background": {
+          "iou": 0.8581352286972823,
+          "f1": 0.9236520738040269,
+          "precision": 0.9983675872404196,
+          "recall": 0.8593409884022251
+        },
+        "macro_f1": 0.4941778630109481,
+        "weighted_f1": 0.9182583940154861,
+        "confusion_matrix_labels_0_1": [
+          [
+            223842,
+            36639
+          ],
+          [
+            366,
+            1280
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262127,
+        "accuracy": 0.9290687338580154,
+        "water": {
+          "iou": 0.05292379788101059,
+          "f1": 0.1005273087900924,
+          "precision": 0.054612352168199735,
+          "recall": 0.6312272174969623
+        },
+        "background": {
+          "iou": 0.928786462801814,
+          "f1": 0.963078578903577,
+          "precision": 0.9975031056922609,
+          "recall": 0.9309508179099435
+        },
+        "macro_f1": 0.5318029438468347,
+        "weighted_f1": 0.9576622753918945,
+        "confusion_matrix_labels_0_1": [
+          [
+            242495,
+            17986
+          ],
+          [
+            607,
+            1039
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262127,
+        "accuracy": 0.6483193261281746,
+        "water": {
+          "iou": 0.015632841781545986,
+          "f1": 0.030784435355839895,
+          "precision": 0.015663282227952113,
+          "recall": 0.8894289185905225
+        },
+        "background": {
+          "iou": 0.6463441301603987,
+          "f1": 0.7851871529404089,
+          "precision": 0.9989209059646627,
+          "recall": 0.646795735581482
+        },
+        "macro_f1": 0.40798579414812436,
+        "weighted_f1": 0.780449957332386,
+        "confusion_matrix_labels_0_1": [
+          [
+            168478,
+            92003
+          ],
+          [
+            182,
+            1464
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_527077_ground_truth.tif",
+        "prediction": "predictions/USA_527077_rf.tif",
+        "false_positive": "false_positive/USA_527077_false_positive.tif",
+        "false_negative": "false_negative/USA_527077_false_negative.tif",
+        "comparison": "comparison/USA_527077_comparison.tif"
+      }
+    },
+    "USA_933610": {
+      "Otsu_VV": {
+        "row_count": 262027,
+        "accuracy": 0.8525151988153893,
+        "water": {
+          "iou": 0.08077828786184915,
+          "f1": 0.14948169993617536,
+          "precision": 0.08160715143941942,
+          "recall": 0.8883076118231755
+        },
+        "background": {
+          "iou": 0.8505786235988725,
+          "f1": 0.9192569423986193,
+          "precision": 0.9980627276975496,
+          "recall": 0.8519852519713095
+        },
+        "macro_f1": 0.5343693211673973,
+        "weighted_f1": 0.9080258450234101,
+        "confusion_matrix_labels_0_1": [
+          [
+            219986,
+            38218
+          ],
+          [
+            427,
+            3396
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262027,
+        "accuracy": 0.977593912077763,
+        "water": {
+          "iou": 0.33518287849620654,
+          "f1": 0.5020778559918582,
+          "precision": 0.3714859437751004,
+          "recall": 0.7742610515302119
+        },
+        "background": {
+          "iou": 0.9773379087263141,
+          "f1": 0.9885390902719892,
+          "precision": 0.9966031512365238,
+          "recall": 0.9806044832767888
+        },
+        "macro_f1": 0.7453084731319237,
+        "weighted_f1": 0.9814415724640803,
+        "confusion_matrix_labels_0_1": [
+          [
+            253196,
+            5008
+          ],
+          [
+            863,
+            2960
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262027,
+        "accuracy": 0.7286729993473955,
+        "water": {
+          "iou": 0.048527187805302394,
+          "f1": 0.09256257418918401,
+          "precision": 0.04865546669529279,
+          "recall": 0.9484697881245095
+        },
+        "background": {
+          "iou": 0.7248656158451399,
+          "f1": 0.8404893797943492,
+          "precision": 0.998949350143731,
+          "recall": 0.7254186612136141
+        },
+        "macro_f1": 0.4665259769917666,
+        "weighted_f1": 0.8295770532866666,
+        "confusion_matrix_labels_0_1": [
+          [
+            187306,
+            70898
+          ],
+          [
+            197,
+            3626
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_933610_ground_truth.tif",
+        "prediction": "predictions/USA_933610_rf.tif",
+        "false_positive": "false_positive/USA_933610_false_positive.tif",
+        "false_negative": "false_negative/USA_933610_false_negative.tif",
+        "comparison": "comparison/USA_933610_comparison.tif"
+      }
+    },
+    "USA_66511": {
+      "Otsu_VV": {
+        "row_count": 262136,
+        "accuracy": 0.9553399761955627,
+        "water": {
+          "iou": 0.07057796125754208,
+          "f1": 0.13185020393029293,
+          "precision": 0.08263617772820227,
+          "recall": 0.325999266593326
+        },
+        "background": {
+          "iou": 0.9551880021588764,
+          "f1": 0.977080466025956,
+          "precision": 0.9926883020789409,
+          "recall": 0.9619558303682602
+        },
+        "macro_f1": 0.5544653349781244,
+        "weighted_f1": 0.9682875382146867,
+        "confusion_matrix_labels_0_1": [
+          [
+            249540,
+            9869
+          ],
+          [
+            1838,
+            889
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262136,
+        "accuracy": 0.9801171910763878,
+        "water": {
+          "iou": 0.06812086536742357,
+          "f1": 0.12755272849012386,
+          "precision": 0.11733908222975054,
+          "recall": 0.1397139713971397
+        },
+        "background": {
+          "iou": 0.9800882504632195,
+          "f1": 0.9899440090449896,
+          "precision": 0.9909382013140767,
+          "recall": 0.9889518096904888
+        },
+        "macro_f1": 0.5587483687675567,
+        "weighted_f1": 0.9809725552115858,
+        "confusion_matrix_labels_0_1": [
+          [
+            256543,
+            2866
+          ],
+          [
+            2346,
+            381
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262136,
+        "accuracy": 0.8028504287850582,
+        "water": {
+          "iou": 0.026118418573097654,
+          "f1": 0.050907221038712994,
+          "precision": 0.02679555340744321,
+          "recall": 0.5082508250825083
+        },
+        "background": {
+          "iou": 0.8018024928092042,
+          "f1": 0.890000425694947,
+          "precision": 0.9936267590572736,
+          "recall": 0.8059473649719169
+        },
+        "macro_f1": 0.47045382336683,
+        "weighted_f1": 0.8812713416733035,
+        "confusion_matrix_labels_0_1": [
+          [
+            209070,
+            50339
+          ],
+          [
+            1341,
+            1386
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_66511_ground_truth.tif",
+        "prediction": "predictions/USA_66511_rf.tif",
+        "false_positive": "false_positive/USA_66511_false_positive.tif",
+        "false_negative": "false_negative/USA_66511_false_negative.tif",
+        "comparison": "comparison/USA_66511_comparison.tif"
+      }
+    },
+    "USA_519181": {
+      "Otsu_VV": {
+        "row_count": 262127,
+        "accuracy": 0.8968896756152552,
+        "water": {
+          "iou": 0.057995260002788235,
+          "f1": 0.10963236263012255,
+          "precision": 0.05899872358530705,
+          "recall": 0.7732342007434945
+        },
+        "background": {
+          "iou": 0.8962309425906942,
+          "f1": 0.945276150136263,
+          "precision": 0.9979138434442103,
+          "recall": 0.8979132608904702
+        },
+        "macro_f1": 0.5274542563831928,
+        "weighted_f1": 0.938415714428712,
+        "confusion_matrix_labels_0_1": [
+          [
+            233435,
+            26540
+          ],
+          [
+            488,
+            1664
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262127,
+        "accuracy": 0.9657189072472504,
+        "water": {
+          "iou": 0.11108912849935701,
+          "f1": 0.19996438746438747,
+          "precision": 0.1236784140969163,
+          "recall": 0.5218401486988847
+        },
+        "background": {
+          "iou": 0.9655714088672971,
+          "f1": 0.982484181964906,
+          "precision": 0.9959335617493983,
+          "recall": 0.9693932108856621
+        },
+        "macro_f1": 0.5912242847146467,
+        "weighted_f1": 0.9760598815389098,
+        "confusion_matrix_labels_0_1": [
+          [
+            252018,
+            7957
+          ],
+          [
+            1029,
+            1123
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262127,
+        "accuracy": 0.7425522742792616,
+        "water": {
+          "iou": 0.026738584902939226,
+          "f1": 0.0520845038768401,
+          "precision": 0.026853997682502895,
+          "recall": 0.8615241635687733
+        },
+        "background": {
+          "iou": 0.7407183995266509,
+          "f1": 0.8510490837898566,
+          "precision": 0.9984566542542999,
+          "recall": 0.7415674584094625
+        },
+        "macro_f1": 0.4515667938333483,
+        "weighted_f1": 0.8444897756072853,
+        "confusion_matrix_labels_0_1": [
+          [
+            192789,
+            67186
+          ],
+          [
+            298,
+            1854
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_519181_ground_truth.tif",
+        "prediction": "predictions/USA_519181_rf.tif",
+        "false_positive": "false_positive/USA_519181_false_positive.tif",
+        "false_negative": "false_negative/USA_519181_false_negative.tif",
+        "comparison": "comparison/USA_519181_comparison.tif"
+      }
+    },
+    "USA_778194": {
+      "Otsu_VV": {
+        "row_count": 262070,
+        "accuracy": 0.8206547868889992,
+        "water": {
+          "iou": 0.07057543998418034,
+          "f1": 0.13184580431851345,
+          "precision": 0.07095286376016381,
+          "recall": 0.929911412193851
+        },
+        "background": {
+          "iou": 0.8181786530806457,
+          "f1": 0.8999980851104572,
+          "precision": 0.9987297479801104,
+          "recall": 0.8190309489141547
+        },
+        "macro_f1": 0.5159219447144854,
+        "weighted_f1": 0.8887485393643608,
+        "confusion_matrix_labels_0_1": [
+          [
+            211500,
+            46732
+          ],
+          [
+            269,
+            3569
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 262070,
+        "accuracy": 0.9490059907658259,
+        "water": {
+          "iou": 0.19270267004953487,
+          "f1": 0.3231361426256078,
+          "precision": 0.20055325034578148,
+          "recall": 0.8311620635747785
+        },
+        "background": {
+          "iou": 0.9483776266996292,
+          "f1": 0.9735049445277123,
+          "precision": 0.9973676085861458,
+          "recall": 0.9507574584094922
+        },
+        "macro_f1": 0.64832054357666,
+        "weighted_f1": 0.9639803310210145,
+        "confusion_matrix_labels_0_1": [
+          [
+            245516,
+            12716
+          ],
+          [
+            648,
+            3190
+          ]
+        ]
+      },
+      "Raster_RF": {
+        "row_count": 262070,
+        "accuracy": 0.6360514366390659,
+        "water": {
+          "iou": 0.03762524089638681,
+          "f1": 0.07252183045177853,
+          "precision": 0.03766666666666667,
+          "recall": 0.9715997915581032
+        },
+        "background": {
+          "iou": 0.6307980537351795,
+          "f1": 0.7736065815021054,
+          "precision": 0.9993315753970687,
+          "recall": 0.6310643142600453
+        },
+        "macro_f1": 0.42306420597694194,
+        "weighted_f1": 0.7633392358519694,
+        "confusion_matrix_labels_0_1": [
+          [
+            162961,
+            95271
+          ],
+          [
+            109,
+            3729
+          ]
+        ]
+      },
+      "geotiff_outputs": {
+        "ground_truth": "ground_truth/USA_778194_ground_truth.tif",
+        "prediction": "predictions/USA_778194_rf.tif",
+        "false_positive": "false_positive/USA_778194_false_positive.tif",
+        "false_negative": "false_negative/USA_778194_false_negative.tif",
+        "comparison": "comparison/USA_778194_comparison.tif"
+      }
+    }
+  },
+  "geospatial_integrity": "Each output preserves the paired source raster CRS, transform, dimensions, and chip footprint. Label nodata is preserved as output nodata 255.",
+  "limitations": [
+    "This is a country-held-out sample of the hand-labeled Sen1Floods11 chips, not the entire 14 GB bucket.",
+    "The raster S1Hand assets contain VV and VH but no HAND band; raster Random Forest uses VV, VH, dB difference, and linear power ratio.",
+    "Country-held-out results describe this small selected chip sample and should not be generalized to every flood event."
+  ]
+}
+
