@@ -18,9 +18,16 @@ outputs/analysis/*
 !outputs/reports/
 outputs/reports/*
 !outputs/reports/dataset-profile.json
+!outputs/geospatial/
+outputs/geospatial/*
+!outputs/geospatial/geospatial_benchmark.json
+!outputs/geospatial/maps/
+outputs/geospatial/maps/*
+!outputs/geospatial/maps/USA_905409_comparison.png
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .venv/
 venv/
+
