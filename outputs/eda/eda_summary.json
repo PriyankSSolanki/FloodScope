@@ -1,0 +1,125 @@
+{
+  "row_count": 25000,
+  "label_counts": {
+    "0": 15000,
+    "1": 10000
+  },
+  "per_source": {
+    "InHouse_samples": {
+      "rows": 12500,
+      "label_counts": {
+        "0": 7500,
+        "1": 5000
+      },
+      "feature_summary": {
+        "VV_db": {
+          "min": -42.929867,
+          "median": -10.778921,
+          "mean": -11.612435761594472,
+          "max": 5.885766
+        },
+        "VH_db": {
+          "min": -48.33644,
+          "median": -18.715972999999998,
+          "mean": -19.8503232490401,
+          "max": 0.0
+        },
+        "HAND": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 3.0265190867432104,
+          "max": 42.410942
+        },
+        "vv_vh_db_difference": {
+          "min": -19.258542,
+          "median": 7.779730000000002,
+          "mean": 8.237887487445626,
+          "max": 36.374071
+        },
+        "vv_vh_linear_power_ratio": {
+          "min": 0.011861668976121995,
+          "median": 5.997537888731027,
+          "mean": 17.197478639287553,
+          "max": 4339.174343708317
+        }
+      }
+    },
+    "Sen1Flood11_samples": {
+      "rows": 12500,
+      "label_counts": {
+        "0": 7500,
+        "1": 5000
+      },
+      "feature_summary": {
+        "VV_db": {
+          "min": -46.848427,
+          "median": -12.328426,
+          "mean": -13.293531602762402,
+          "max": 10.821543
+        },
+        "VH_db": {
+          "min": -49.986954,
+          "median": -18.625628,
+          "mean": -20.217829869336,
+          "max": -1.1986198
+        },
+        "HAND": {
+          "min": 0.0,
+          "median": 4.3661815,
+          "mean": 8.141977188650067,
+          "max": 77.757675
+        },
+        "vv_vh_db_difference": {
+          "min": -14.958782,
+          "median": 6.563135000000001,
+          "mean": 6.9242982665736,
+          "max": 32.032061999999996
+        },
+        "vv_vh_linear_power_ratio": {
+          "min": 0.03192433062943737,
+          "median": 4.532246311975985,
+          "mean": 10.511468020437215,
+          "max": 1596.6370394651174
+        }
+      }
+    }
+  },
+  "outlier_summary_iqr": {
+    "VV_db": {
+      "q1": -15.199443,
+      "q3": -9.09439175,
+      "lower_iqr_fence": -24.357019875,
+      "upper_iqr_fence": 0.0631851250000004,
+      "outlier_rows": 444
+    },
+    "VH_db": {
+      "q1": -23.03244625,
+      "q3": -15.9183465,
+      "lower_iqr_fence": -33.703595875,
+      "upper_iqr_fence": -5.247196875000002,
+      "outlier_rows": 1369
+    },
+    "HAND": {
+      "q1": 0.0,
+      "q3": 7.941777699999999,
+      "lower_iqr_fence": -11.912666549999999,
+      "upper_iqr_fence": 19.85444425,
+      "outlier_rows": 1904
+    },
+    "vv_vh_db_difference": {
+      "q1": 4.8572205,
+      "q3": 9.7320845,
+      "lower_iqr_fence": -2.4550754999999977,
+      "upper_iqr_fence": 17.044380499999995,
+      "outlier_rows": 869
+    },
+    "vv_vh_linear_power_ratio": {
+      "q1": 3.0600044037357907,
+      "q3": 9.401744645196322,
+      "lower_iqr_fence": -6.452605958455006,
+      "upper_iqr_fence": 18.91435500738712,
+      "outlier_rows": 2409
+    }
+  },
+  "warning": "EDA is descriptive and uses all inspected rows; it is not a model-selection or test-set tuning step."
+}

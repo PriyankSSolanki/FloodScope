@@ -1,0 +1,1657 @@
+{
+  "dataset_rows": 25000,
+  "split_rows": {
+    "train": 14250,
+    "validation": 3000,
+    "test": 7750
+  },
+  "group_assignments": {
+    "InHouse_samples": {
+      "train": [
+        "case95",
+        "case96",
+        "case97"
+      ],
+      "validation": [
+        "case99"
+      ],
+      "test": [
+        "case98"
+      ]
+    },
+    "Sen1Flood11_samples": {
+      "train": [
+        "655230",
+        "646878",
+        "595451",
+        "387945",
+        "308150",
+        "908474",
+        "66026",
+        "366607",
+        "670826",
+        "519181",
+        "693819",
+        "605492",
+        "430764",
+        "275372",
+        "806273",
+        "788696",
+        "375183",
+        "652955",
+        "761032",
+        "232060",
+        "86502",
+        "58086",
+        "741178",
+        "986268",
+        "831672",
+        "67102",
+        "66511",
+        "604222",
+        "638521",
+        "84195",
+        "933610",
+        "770353",
+        "741073",
+        "905409",
+        "438959"
+      ],
+      "validation": [
+        "994009",
+        "955053",
+        "260929",
+        "664261",
+        "778194",
+        "347609",
+        "758178",
+        "348639"
+      ],
+      "test": [
+        "354981",
+        "486103",
+        "504150",
+        "527077",
+        "251323",
+        "350244",
+        "826217"
+      ]
+    }
+  },
+  "split_method": {
+    "InHouse_samples": "held-out case_id events",
+    "Sen1Flood11_samples": "held-out chip_id groups; country is not an event identifier in this sample"
+  },
+  "config": {
+    "inhouse_event_split": {
+      "train": [
+        "case95",
+        "case96",
+        "case97"
+      ],
+      "validation": [
+        "case99"
+      ],
+      "test": [
+        "case98"
+      ]
+    },
+    "sen1_chip_split": {
+      "train_fraction": 0.7,
+      "validation_fraction": 0.15
+    },
+    "random_seed": 42
+  },
+  "validation": {
+    "Otsu_VV": {
+      "metrics": {
+        "row_count": 3000,
+        "accuracy": 0.8173333333333334,
+        "water": {
+          "iou": 0.616515045486354,
+          "f1": 0.7627705627705628,
+          "precision": 0.7936936936936937,
+          "recall": 0.7341666666666666
+        },
+        "background": {
+          "iou": 0.7413874469089193,
+          "f1": 0.851490514905149,
+          "precision": 0.8312169312169312,
+          "recall": 0.8727777777777778
+        },
+        "macro_f1": 0.8071305388378559,
+        "weighted_f1": 0.8160025340513145,
+        "confusion_matrix_labels_0_1": [
+          [
+            1571,
+            229
+          ],
+          [
+            319,
+            881
+          ]
+        ]
+      },
+      "fitted_on": "training groups only"
+    },
+    "Otsu_VH": {
+      "metrics": {
+        "row_count": 3000,
+        "accuracy": 0.821,
+        "water": {
+          "iou": 0.5897631779984721,
+          "f1": 0.7419509851033157,
+          "precision": 0.8762769580022701,
+          "recall": 0.6433333333333333
+        },
+        "background": {
+          "iou": 0.7589766606822262,
+          "f1": 0.8629752487879561,
+          "precision": 0.7980179329872581,
+          "recall": 0.9394444444444444
+        },
+        "macro_f1": 0.8024631169456359,
+        "weighted_f1": 0.8145655433140999,
+        "confusion_matrix_labels_0_1": [
+          [
+            1691,
+            109
+          ],
+          [
+            428,
+            772
+          ]
+        ]
+      },
+      "fitted_on": "training groups only"
+    },
+    "Model_A": {
+      "metrics": {
+        "row_count": 3000,
+        "accuracy": 0.8173333333333334,
+        "water": {
+          "iou": 0.6099644128113879,
+          "f1": 0.757736516357206,
+          "precision": 0.8069679849340866,
+          "recall": 0.7141666666666666
+        },
+        "background": {
+          "iou": 0.7442837144190387,
+          "f1": 0.8533975387907973,
+          "precision": 0.8230134158926729,
+          "recall": 0.8861111111111111
+        },
+        "macro_f1": 0.8055670275740017,
+        "weighted_f1": 0.8151331298173607,
+        "confusion_matrix_labels_0_1": [
+          [
+            1595,
+            205
+          ],
+          [
+            343,
+            857
+          ]
+        ]
+      },
+      "selected_parameters": {
+        "n_estimators": 150,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "selected_on": "validation water-class F1"
+    },
+    "Model_B": {
+      "metrics": {
+        "row_count": 3000,
+        "accuracy": 0.8306666666666667,
+        "water": {
+          "iou": 0.6481994459833795,
+          "f1": 0.7865546218487395,
+          "precision": 0.7932203389830509,
+          "recall": 0.78
+        },
+        "background": {
+          "iou": 0.7538759689922481,
+          "f1": 0.8596685082872928,
+          "precision": 0.8549450549450549,
+          "recall": 0.8644444444444445
+        },
+        "macro_f1": 0.8231115650680161,
+        "weighted_f1": 0.8304229537118715,
+        "confusion_matrix_labels_0_1": [
+          [
+            1556,
+            244
+          ],
+          [
+            264,
+            936
+          ]
+        ]
+      },
+      "selected_parameters": {
+        "n_estimators": 150,
+        "max_depth": 30,
+        "min_samples_leaf": 4
+      },
+      "selected_on": "validation water-class F1"
+    },
+    "Model_C": {
+      "metrics": {
+        "row_count": 3000,
+        "accuracy": 0.8303333333333334,
+        "water": {
+          "iou": 0.6443046820405312,
+          "f1": 0.7836804079898002,
+          "precision": 0.7996530789245446,
+          "recall": 0.7683333333333333
+        },
+        "background": {
+          "iou": 0.7550529355149181,
+          "f1": 0.8604332327940774,
+          "precision": 0.8494856524093124,
+          "recall": 0.8716666666666667
+        },
+        "macro_f1": 0.8220568203919387,
+        "weighted_f1": 0.8297321028723665,
+        "confusion_matrix_labels_0_1": [
+          [
+            1569,
+            231
+          ],
+          [
+            278,
+            922
+          ]
+        ]
+      },
+      "selected_parameters": {
+        "n_estimators": 150,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "selected_on": "validation water-class F1"
+    }
+  },
+  "test": {
+    "Otsu_VV": {
+      "metrics": {
+        "row_count": 7750,
+        "accuracy": 0.7194838709677419,
+        "water": {
+          "iou": 0.3716763005780347,
+          "f1": 0.5419300463548251,
+          "precision": 0.7812879708383961,
+          "recall": 0.41483870967741937
+        },
+        "background": {
+          "iou": 0.6636757425742574,
+          "f1": 0.7978426631950902,
+          "precision": 0.7028178243774574,
+          "recall": 0.9225806451612903
+        },
+        "macro_f1": 0.6698863547749576,
+        "weighted_f1": 0.6954776164589842,
+        "confusion_matrix_labels_0_1": [
+          [
+            4290,
+            360
+          ],
+          [
+            1814,
+            1286
+          ]
+        ]
+      },
+      "inference_seconds": 0.030815000000075088,
+      "model": {
+        "polarization": "VV_db",
+        "threshold": -14.409068875000003,
+        "direction": "less",
+        "training_direction_f1": 0.6639563708477938,
+        "bins": 256
+      }
+    },
+    "Otsu_VH": {
+      "metrics": {
+        "row_count": 7750,
+        "accuracy": 0.7196129032258064,
+        "water": {
+          "iou": 0.3452847243145526,
+          "f1": 0.5133258678611422,
+          "precision": 0.8395604395604396,
+          "recall": 0.3696774193548387
+        },
+        "background": {
+          "iou": 0.6709569957601453,
+          "f1": 0.8030811055731762,
+          "precision": 0.6939702427564605,
+          "recall": 0.9529032258064516
+        },
+        "macro_f1": 0.6582034867171592,
+        "weighted_f1": 0.6871790104883626,
+        "confusion_matrix_labels_0_1": [
+          [
+            4431,
+            219
+          ],
+          [
+            1954,
+            1146
+          ]
+        ]
+      },
+      "inference_seconds": 0.030323699999826204,
+      "model": {
+        "polarization": "VH_db",
+        "threshold": -23.49641316484375,
+        "direction": "less",
+        "training_direction_f1": 0.6154342218400688,
+        "bins": 256
+      }
+    },
+    "Model_A": {
+      "metrics": {
+        "row_count": 7750,
+        "accuracy": 0.7247741935483871,
+        "water": {
+          "iou": 0.3794006400931044,
+          "f1": 0.5500949166842438,
+          "precision": 0.7946374162096282,
+          "recall": 0.4206451612903226
+        },
+        "background": {
+          "iou": 0.669097114489606,
+          "f1": 0.8017473742912911,
+          "precision": 0.7060075298739564,
+          "recall": 0.9275268817204301
+        },
+        "macro_f1": 0.6759211454877674,
+        "weighted_f1": 0.7010863912484723,
+        "confusion_matrix_labels_0_1": [
+          [
+            4313,
+            337
+          ],
+          [
+            1796,
+            1304
+          ]
+        ]
+      },
+      "inference_seconds": 0.04976579999947717,
+      "selected_parameters": {
+        "n_estimators": 150,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "features": [
+        "VV_db",
+        "VH_db"
+      ],
+      "feature_importances": {
+        "VV_db": 0.5328630063542001,
+        "VH_db": 0.4671369936457999
+      },
+      "model_path": "models/model_a.joblib"
+    },
+    "Model_B": {
+      "metrics": {
+        "row_count": 7750,
+        "accuracy": 0.7209032258064516,
+        "water": {
+          "iou": 0.481294964028777,
+          "f1": 0.6498300145701797,
+          "precision": 0.6522586935326616,
+          "recall": 0.6474193548387097
+        },
+        "background": {
+          "iou": 0.6233675779209472,
+          "f1": 0.7679931352568916,
+          "precision": 0.766103145730794,
+          "recall": 0.7698924731182796
+        },
+        "macro_f1": 0.7089115749135357,
+        "weighted_f1": 0.7207278869822069,
+        "confusion_matrix_labels_0_1": [
+          [
+            3580,
+            1070
+          ],
+          [
+            1093,
+            2007
+          ]
+        ]
+      },
+      "inference_seconds": 0.049766099999942526,
+      "selected_parameters": {
+        "n_estimators": 150,
+        "max_depth": 30,
+        "min_samples_leaf": 4
+      },
+      "features": [
+        "VV_db",
+        "VH_db",
+        "HAND"
+      ],
+      "feature_importances": {
+        "VV_db": 0.3357842857641733,
+        "VH_db": 0.30024678183299497,
+        "HAND": 0.3639689324028318
+      },
+      "model_path": "models/model_b.joblib"
+    },
+    "Model_C": {
+      "metrics": {
+        "row_count": 7750,
+        "accuracy": 0.7113548387096774,
+        "water": {
+          "iou": 0.47488262910798124,
+          "f1": 0.6439598917714467,
+          "precision": 0.6355639333961671,
+          "recall": 0.6525806451612903
+        },
+        "background": {
+          "iou": 0.609394098131657,
+          "f1": 0.757296300314636,
+          "precision": 0.7641777972410773,
+          "recall": 0.7505376344086021
+        },
+        "macro_f1": 0.7006280960430413,
+        "weighted_f1": 0.7119617368973603,
+        "confusion_matrix_labels_0_1": [
+          [
+            3490,
+            1160
+          ],
+          [
+            1077,
+            2023
+          ]
+        ]
+      },
+      "inference_seconds": 0.0512669999998252,
+      "selected_parameters": {
+        "n_estimators": 150,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "features": [
+        "VV_db",
+        "VH_db",
+        "HAND",
+        "vv_vh_db_difference",
+        "vv_vh_linear_power_ratio"
+      ],
+      "feature_importances": {
+        "VV_db": 0.2995382936129818,
+        "VH_db": 0.2039626838709288,
+        "HAND": 0.30523028597745033,
+        "vv_vh_db_difference": 0.09608177541983215,
+        "vv_vh_linear_power_ratio": 0.09518696111880694
+      },
+      "model_path": "models/model_c.joblib"
+    }
+  },
+  "limitations": [
+    "Sen1Flood11 country is USA for all observed rows, so those held-out groups are chip-level, not event-level or verified geographic separation.",
+    "The tabular samples contain no coordinates or complete masks; metrics describe sampled pixels and cannot be mapped spatially."
+  ],
+  "test_by_group": {
+    "InHouse_samples:case98": {
+      "Otsu_VV": {
+        "row_count": 6000,
+        "accuracy": 0.7018333333333333,
+        "water": {
+          "iou": 0.30819798917246716,
+          "f1": 0.47117942654448713,
+          "precision": 0.8107833163784334,
+          "recall": 0.33208333333333334
+        },
+        "background": {
+          "iou": 0.6561599077455315,
+          "f1": 0.7923871416966461,
+          "precision": 0.6804863464221647,
+          "recall": 0.9483333333333334
+        },
+        "macro_f1": 0.6317832841205666,
+        "weighted_f1": 0.6639040556357826,
+        "confusion_matrix_labels_0_1": [
+          [
+            3414,
+            186
+          ],
+          [
+            1603,
+            797
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 6000,
+        "accuracy": 0.7008333333333333,
+        "water": {
+          "iou": 0.30345362824990296,
+          "f1": 0.4656147662994939,
+          "precision": 0.8154327424400417,
+          "recall": 0.3258333333333333
+        },
+        "background": {
+          "iou": 0.6559984668455346,
+          "f1": 0.7922694132623539,
+          "precision": 0.6790319381075184,
+          "recall": 0.9508333333333333
+        },
+        "macro_f1": 0.6289420897809239,
+        "weighted_f1": 0.6616075544772099,
+        "confusion_matrix_labels_0_1": [
+          [
+            3423,
+            177
+          ],
+          [
+            1618,
+            782
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 6000,
+        "accuracy": 0.7013333333333334,
+        "water": {
+          "iou": 0.31863117870722435,
+          "f1": 0.48327566320645904,
+          "precision": 0.7846441947565543,
+          "recall": 0.3491666666666667
+        },
+        "background": {
+          "iou": 0.6528477334366525,
+          "f1": 0.7899671823722456,
+          "precision": 0.6832927818329279,
+          "recall": 0.9361111111111111
+        },
+        "macro_f1": 0.6366214227893523,
+        "weighted_f1": 0.6672905747059309,
+        "confusion_matrix_labels_0_1": [
+          [
+            3370,
+            230
+          ],
+          [
+            1562,
+            838
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 6000,
+        "accuracy": 0.6865,
+        "water": {
+          "iou": 0.4441489361702128,
+          "f1": 0.6151012891344383,
+          "precision": 0.6043425814234017,
+          "recall": 0.62625
+        },
+        "background": {
+          "iou": 0.5817211474316211,
+          "f1": 0.7355546183045129,
+          "precision": 0.7446626814688301,
+          "recall": 0.7266666666666667
+        },
+        "macro_f1": 0.6753279537194756,
+        "weighted_f1": 0.687373286636483,
+        "confusion_matrix_labels_0_1": [
+          [
+            2616,
+            984
+          ],
+          [
+            897,
+            1503
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 6000,
+        "accuracy": 0.6748333333333333,
+        "water": {
+          "iou": 0.4395288710140764,
+          "f1": 0.610656555577729,
+          "precision": 0.585982382229031,
+          "recall": 0.6375
+        },
+        "background": {
+          "iou": 0.5635346756152125,
+          "f1": 0.7208470453569895,
+          "precision": 0.7432871053408086,
+          "recall": 0.6997222222222222
+        },
+        "macro_f1": 0.6657518004673593,
+        "weighted_f1": 0.6767708494452853,
+        "confusion_matrix_labels_0_1": [
+          [
+            2519,
+            1081
+          ],
+          [
+            870,
+            1530
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:251323": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.848,
+        "water": {
+          "iou": 0.6513761467889908,
+          "f1": 0.7888888888888889,
+          "precision": 0.8875,
+          "recall": 0.71
+        },
+        "background": {
+          "iou": 0.7877094972067039,
+          "f1": 0.88125,
+          "precision": 0.8294117647058824,
+          "recall": 0.94
+        },
+        "macro_f1": 0.8350694444444444,
+        "weighted_f1": 0.8443055555555555,
+        "confusion_matrix_labels_0_1": [
+          [
+            141,
+            9
+          ],
+          [
+            29,
+            71
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.776,
+        "water": {
+          "iou": 0.44554455445544555,
+          "f1": 0.6164383561643836,
+          "precision": 0.9782608695652174,
+          "recall": 0.45
+        },
+        "background": {
+          "iou": 0.7268292682926829,
+          "f1": 0.8418079096045198,
+          "precision": 0.7303921568627451,
+          "recall": 0.9933333333333333
+        },
+        "macro_f1": 0.7291231328844516,
+        "weighted_f1": 0.7516600882284653,
+        "confusion_matrix_labels_0_1": [
+          [
+            149,
+            1
+          ],
+          [
+            55,
+            45
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.808,
+        "water": {
+          "iou": 0.5636363636363636,
+          "f1": 0.7209302325581395,
+          "precision": 0.8611111111111112,
+          "recall": 0.62
+        },
+        "background": {
+          "iou": 0.7446808510638298,
+          "f1": 0.8536585365853658,
+          "precision": 0.7865168539325843,
+          "recall": 0.9333333333333333
+        },
+        "macro_f1": 0.7872943845717526,
+        "weighted_f1": 0.8005672149744752,
+        "confusion_matrix_labels_0_1": [
+          [
+            140,
+            10
+          ],
+          [
+            38,
+            62
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.808,
+        "water": {
+          "iou": 0.5428571428571428,
+          "f1": 0.7037037037037037,
+          "precision": 0.9193548387096774,
+          "recall": 0.57
+        },
+        "background": {
+          "iou": 0.7512953367875648,
+          "f1": 0.8579881656804734,
+          "precision": 0.7712765957446809,
+          "recall": 0.9666666666666667
+        },
+        "macro_f1": 0.7808459346920886,
+        "weighted_f1": 0.7962743808897655,
+        "confusion_matrix_labels_0_1": [
+          [
+            145,
+            5
+          ],
+          [
+            43,
+            57
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.804,
+        "water": {
+          "iou": 0.5377358490566038,
+          "f1": 0.6993865030674846,
+          "precision": 0.9047619047619048,
+          "recall": 0.57
+        },
+        "background": {
+          "iou": 0.7461139896373057,
+          "f1": 0.8545994065281899,
+          "precision": 0.7700534759358288,
+          "recall": 0.96
+        },
+        "macro_f1": 0.7769929547978373,
+        "weighted_f1": 0.7925142451439077,
+        "confusion_matrix_labels_0_1": [
+          [
+            144,
+            6
+          ],
+          [
+            43,
+            57
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:350244": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.748,
+        "water": {
+          "iou": 0.5116279069767442,
+          "f1": 0.676923076923077,
+          "precision": 0.6947368421052632,
+          "recall": 0.66
+        },
+        "background": {
+          "iou": 0.657608695652174,
+          "f1": 0.7934426229508197,
+          "precision": 0.7806451612903226,
+          "recall": 0.8066666666666666
+        },
+        "macro_f1": 0.7351828499369484,
+        "weighted_f1": 0.7468348045397226,
+        "confusion_matrix_labels_0_1": [
+          [
+            121,
+            29
+          ],
+          [
+            34,
+            66
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.752,
+        "water": {
+          "iou": 0.41509433962264153,
+          "f1": 0.5866666666666667,
+          "precision": 0.88,
+          "recall": 0.44
+        },
+        "background": {
+          "iou": 0.6990291262135923,
+          "f1": 0.8228571428571428,
+          "precision": 0.72,
+          "recall": 0.96
+        },
+        "macro_f1": 0.7047619047619047,
+        "weighted_f1": 0.7283809523809525,
+        "confusion_matrix_labels_0_1": [
+          [
+            144,
+            6
+          ],
+          [
+            56,
+            44
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.784,
+        "water": {
+          "iou": 0.5384615384615384,
+          "f1": 0.7,
+          "precision": 0.7875,
+          "recall": 0.63
+        },
+        "background": {
+          "iou": 0.7112299465240641,
+          "f1": 0.83125,
+          "precision": 0.7823529411764706,
+          "recall": 0.8866666666666667
+        },
+        "macro_f1": 0.765625,
+        "weighted_f1": 0.77875,
+        "confusion_matrix_labels_0_1": [
+          [
+            133,
+            17
+          ],
+          [
+            37,
+            63
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.824,
+        "water": {
+          "iou": 0.5963302752293578,
+          "f1": 0.7471264367816092,
+          "precision": 0.8783783783783784,
+          "recall": 0.65
+        },
+        "background": {
+          "iou": 0.7621621621621621,
+          "f1": 0.8650306748466258,
+          "precision": 0.8011363636363636,
+          "recall": 0.94
+        },
+        "macro_f1": 0.8060785558141175,
+        "weighted_f1": 0.817868979620619,
+        "confusion_matrix_labels_0_1": [
+          [
+            141,
+            9
+          ],
+          [
+            35,
+            65
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.82,
+        "water": {
+          "iou": 0.5871559633027523,
+          "f1": 0.7398843930635838,
+          "precision": 0.8767123287671232,
+          "recall": 0.64
+        },
+        "background": {
+          "iou": 0.7580645161290323,
+          "f1": 0.8623853211009175,
+          "precision": 0.7966101694915254,
+          "recall": 0.94
+        },
+        "macro_f1": 0.8011348570822506,
+        "weighted_f1": 0.813384949885984,
+        "confusion_matrix_labels_0_1": [
+          [
+            141,
+            9
+          ],
+          [
+            36,
+            64
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:354981": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.752,
+        "water": {
+          "iou": 0.5079365079365079,
+          "f1": 0.6736842105263158,
+          "precision": 0.7111111111111111,
+          "recall": 0.64
+        },
+        "background": {
+          "iou": 0.6666666666666666,
+          "f1": 0.8,
+          "precision": 0.775,
+          "recall": 0.8266666666666667
+        },
+        "macro_f1": 0.736842105263158,
+        "weighted_f1": 0.7494736842105263,
+        "confusion_matrix_labels_0_1": [
+          [
+            124,
+            26
+          ],
+          [
+            36,
+            64
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.78,
+        "water": {
+          "iou": 0.46601941747572817,
+          "f1": 0.6357615894039735,
+          "precision": 0.9411764705882353,
+          "recall": 0.48
+        },
+        "background": {
+          "iou": 0.7277227722772277,
+          "f1": 0.8424068767908309,
+          "precision": 0.7386934673366834,
+          "recall": 0.98
+        },
+        "macro_f1": 0.7390842330974022,
+        "weighted_f1": 0.759748761836088,
+        "confusion_matrix_labels_0_1": [
+          [
+            147,
+            3
+          ],
+          [
+            52,
+            48
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.78,
+        "water": {
+          "iou": 0.5217391304347826,
+          "f1": 0.6857142857142857,
+          "precision": 0.8,
+          "recall": 0.6
+        },
+        "background": {
+          "iou": 0.7105263157894737,
+          "f1": 0.8307692307692308,
+          "precision": 0.7714285714285715,
+          "recall": 0.9
+        },
+        "macro_f1": 0.7582417582417582,
+        "weighted_f1": 0.7727472527472528,
+        "confusion_matrix_labels_0_1": [
+          [
+            135,
+            15
+          ],
+          [
+            40,
+            60
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.824,
+        "water": {
+          "iou": 0.6,
+          "f1": 0.75,
+          "precision": 0.868421052631579,
+          "recall": 0.66
+        },
+        "background": {
+          "iou": 0.7608695652173914,
+          "f1": 0.8641975308641975,
+          "precision": 0.8045977011494253,
+          "recall": 0.9333333333333333
+        },
+        "macro_f1": 0.8070987654320987,
+        "weighted_f1": 0.8185185185185184,
+        "confusion_matrix_labels_0_1": [
+          [
+            140,
+            10
+          ],
+          [
+            34,
+            66
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.828,
+        "water": {
+          "iou": 0.6018518518518519,
+          "f1": 0.7514450867052023,
+          "precision": 0.8904109589041096,
+          "recall": 0.65
+        },
+        "background": {
+          "iou": 0.7675675675675676,
+          "f1": 0.8685015290519877,
+          "precision": 0.8022598870056498,
+          "recall": 0.9466666666666667
+        },
+        "macro_f1": 0.809973307878595,
+        "weighted_f1": 0.8216789521132736,
+        "confusion_matrix_labels_0_1": [
+          [
+            142,
+            8
+          ],
+          [
+            35,
+            65
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:486103": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.604,
+        "water": {
+          "iou": 0.2773722627737226,
+          "f1": 0.4342857142857143,
+          "precision": 0.5066666666666667,
+          "recall": 0.38
+        },
+        "background": {
+          "iou": 0.5330188679245284,
+          "f1": 0.6953846153846154,
+          "precision": 0.6457142857142857,
+          "recall": 0.7533333333333333
+        },
+        "macro_f1": 0.5648351648351648,
+        "weighted_f1": 0.590945054945055,
+        "confusion_matrix_labels_0_1": [
+          [
+            113,
+            37
+          ],
+          [
+            62,
+            38
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.652,
+        "water": {
+          "iou": 0.21621621621621623,
+          "f1": 0.35555555555555557,
+          "precision": 0.6857142857142857,
+          "recall": 0.24
+        },
+        "background": {
+          "iou": 0.6150442477876106,
+          "f1": 0.7616438356164383,
+          "precision": 0.6465116279069767,
+          "recall": 0.9266666666666666
+        },
+        "macro_f1": 0.558599695585997,
+        "weighted_f1": 0.5992085235920852,
+        "confusion_matrix_labels_0_1": [
+          [
+            139,
+            11
+          ],
+          [
+            76,
+            24
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.644,
+        "water": {
+          "iou": 0.2644628099173554,
+          "f1": 0.41830065359477125,
+          "precision": 0.6037735849056604,
+          "recall": 0.32
+        },
+        "background": {
+          "iou": 0.591743119266055,
+          "f1": 0.7435158501440923,
+          "precision": 0.6548223350253807,
+          "recall": 0.86
+        },
+        "macro_f1": 0.5809082518694317,
+        "weighted_f1": 0.613429771524364,
+        "confusion_matrix_labels_0_1": [
+          [
+            129,
+            21
+          ],
+          [
+            68,
+            32
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.732,
+        "water": {
+          "iou": 0.44166666666666665,
+          "f1": 0.6127167630057804,
+          "precision": 0.726027397260274,
+          "recall": 0.53
+        },
+        "background": {
+          "iou": 0.6598984771573604,
+          "f1": 0.7951070336391437,
+          "precision": 0.7344632768361582,
+          "recall": 0.8666666666666667
+        },
+        "macro_f1": 0.703911898322462,
+        "weighted_f1": 0.7221509253857984,
+        "confusion_matrix_labels_0_1": [
+          [
+            130,
+            20
+          ],
+          [
+            47,
+            53
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.732,
+        "water": {
+          "iou": 0.44166666666666665,
+          "f1": 0.6127167630057804,
+          "precision": 0.726027397260274,
+          "recall": 0.53
+        },
+        "background": {
+          "iou": 0.6598984771573604,
+          "f1": 0.7951070336391437,
+          "precision": 0.7344632768361582,
+          "recall": 0.8666666666666667
+        },
+        "macro_f1": 0.703911898322462,
+        "weighted_f1": 0.7221509253857984,
+        "confusion_matrix_labels_0_1": [
+          [
+            130,
+            20
+          ],
+          [
+            47,
+            53
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:504150": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.844,
+        "water": {
+          "iou": 0.680327868852459,
+          "f1": 0.8097560975609757,
+          "precision": 0.7904761904761904,
+          "recall": 0.83
+        },
+        "background": {
+          "iou": 0.7664670658682635,
+          "f1": 0.8677966101694915,
+          "precision": 0.8827586206896552,
+          "recall": 0.8533333333333334
+        },
+        "macro_f1": 0.8387763538652335,
+        "weighted_f1": 0.8445804051260852,
+        "confusion_matrix_labels_0_1": [
+          [
+            128,
+            22
+          ],
+          [
+            17,
+            83
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.832,
+        "water": {
+          "iou": 0.6074766355140186,
+          "f1": 0.7558139534883721,
+          "precision": 0.9027777777777778,
+          "recall": 0.65
+        },
+        "background": {
+          "iou": 0.772972972972973,
+          "f1": 0.8719512195121951,
+          "precision": 0.8033707865168539,
+          "recall": 0.9533333333333334
+        },
+        "macro_f1": 0.8138825865002837,
+        "weighted_f1": 0.8254963131026659,
+        "confusion_matrix_labels_0_1": [
+          [
+            143,
+            7
+          ],
+          [
+            35,
+            65
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.864,
+        "water": {
+          "iou": 0.7094017094017094,
+          "f1": 0.83,
+          "precision": 0.83,
+          "recall": 0.83
+        },
+        "background": {
+          "iou": 0.7964071856287425,
+          "f1": 0.8866666666666667,
+          "precision": 0.8866666666666667,
+          "recall": 0.8866666666666667
+        },
+        "macro_f1": 0.8583333333333334,
+        "weighted_f1": 0.864,
+        "confusion_matrix_labels_0_1": [
+          [
+            133,
+            17
+          ],
+          [
+            17,
+            83
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.928,
+        "water": {
+          "iou": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "precision": 0.9183673469387755,
+          "recall": 0.9
+        },
+        "background": {
+          "iou": 0.8875,
+          "f1": 0.9403973509933775,
+          "precision": 0.9342105263157895,
+          "recall": 0.9466666666666667
+        },
+        "macro_f1": 0.9247441300421433,
+        "weighted_f1": 0.9278747742323901,
+        "confusion_matrix_labels_0_1": [
+          [
+            142,
+            8
+          ],
+          [
+            10,
+            90
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.92,
+        "water": {
+          "iou": 0.8130841121495327,
+          "f1": 0.8969072164948454,
+          "precision": 0.925531914893617,
+          "recall": 0.87
+        },
+        "background": {
+          "iou": 0.8773006134969326,
+          "f1": 0.934640522875817,
+          "precision": 0.9166666666666666,
+          "recall": 0.9533333333333334
+        },
+        "macro_f1": 0.9157738696853313,
+        "weighted_f1": 0.9195472003234283,
+        "confusion_matrix_labels_0_1": [
+          [
+            143,
+            7
+          ],
+          [
+            13,
+            87
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:527077": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.808,
+        "water": {
+          "iou": 0.625,
+          "f1": 0.7692307692307693,
+          "precision": 0.7407407407407407,
+          "recall": 0.8
+        },
+        "background": {
+          "iou": 0.7176470588235294,
+          "f1": 0.8356164383561644,
+          "precision": 0.8591549295774648,
+          "recall": 0.8133333333333334
+        },
+        "macro_f1": 0.8024236037934669,
+        "weighted_f1": 0.8090621707060063,
+        "confusion_matrix_labels_0_1": [
+          [
+            122,
+            28
+          ],
+          [
+            20,
+            80
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.784,
+        "water": {
+          "iou": 0.5178571428571429,
+          "f1": 0.6823529411764706,
+          "precision": 0.8285714285714286,
+          "recall": 0.58
+        },
+        "background": {
+          "iou": 0.71875,
+          "f1": 0.8363636363636363,
+          "precision": 0.7666666666666667,
+          "recall": 0.92
+        },
+        "macro_f1": 0.7593582887700534,
+        "weighted_f1": 0.7747593582887701,
+        "confusion_matrix_labels_0_1": [
+          [
+            138,
+            12
+          ],
+          [
+            42,
+            58
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.86,
+        "water": {
+          "iou": 0.6982758620689655,
+          "f1": 0.8223350253807107,
+          "precision": 0.8350515463917526,
+          "recall": 0.81
+        },
+        "background": {
+          "iou": 0.7928994082840237,
+          "f1": 0.8844884488448845,
+          "precision": 0.8758169934640523,
+          "recall": 0.8933333333333333
+        },
+        "macro_f1": 0.8534117371127976,
+        "weighted_f1": 0.859627079459215,
+        "confusion_matrix_labels_0_1": [
+          [
+            134,
+            16
+          ],
+          [
+            19,
+            81
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.864,
+        "water": {
+          "iou": 0.7235772357723578,
+          "f1": 0.839622641509434,
+          "precision": 0.7946428571428571,
+          "recall": 0.89
+        },
+        "background": {
+          "iou": 0.7888198757763976,
+          "f1": 0.8819444444444444,
+          "precision": 0.9202898550724637,
+          "recall": 0.8466666666666667
+        },
+        "macro_f1": 0.8607835429769393,
+        "weighted_f1": 0.8650157232704403,
+        "confusion_matrix_labels_0_1": [
+          [
+            127,
+            23
+          ],
+          [
+            11,
+            89
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.856,
+        "water": {
+          "iou": 0.6974789915966386,
+          "f1": 0.8217821782178217,
+          "precision": 0.8137254901960784,
+          "recall": 0.83
+        },
+        "background": {
+          "iou": 0.7844311377245509,
+          "f1": 0.8791946308724832,
+          "precision": 0.8851351351351351,
+          "recall": 0.8733333333333333
+        },
+        "macro_f1": 0.8504884045451524,
+        "weighted_f1": 0.8562296498106186,
+        "confusion_matrix_labels_0_1": [
+          [
+            131,
+            19
+          ],
+          [
+            17,
+            83
+          ]
+        ]
+      }
+    },
+    "Sen1Flood11_samples:826217": {
+      "Otsu_VV": {
+        "row_count": 250,
+        "accuracy": 0.856,
+        "water": {
+          "iou": 0.7073170731707317,
+          "f1": 0.8285714285714286,
+          "precision": 0.7909090909090909,
+          "recall": 0.87
+        },
+        "background": {
+          "iou": 0.7791411042944786,
+          "f1": 0.8758620689655172,
+          "precision": 0.9071428571428571,
+          "recall": 0.8466666666666667
+        },
+        "macro_f1": 0.8522167487684729,
+        "weighted_f1": 0.8569458128078818,
+        "confusion_matrix_labels_0_1": [
+          [
+            127,
+            23
+          ],
+          [
+            13,
+            87
+          ]
+        ]
+      },
+      "Otsu_VH": {
+        "row_count": 250,
+        "accuracy": 0.912,
+        "water": {
+          "iou": 0.7843137254901961,
+          "f1": 0.8791208791208791,
+          "precision": 0.975609756097561,
+          "recall": 0.8
+        },
+        "background": {
+          "iou": 0.8705882352941177,
+          "f1": 0.9308176100628931,
+          "precision": 0.8809523809523809,
+          "recall": 0.9866666666666667
+        },
+        "macro_f1": 0.9049692445918861,
+        "weighted_f1": 0.9101389176860876,
+        "confusion_matrix_labels_0_1": [
+          [
+            148,
+            2
+          ],
+          [
+            20,
+            80
+          ]
+        ]
+      },
+      "Model_A": {
+        "row_count": 250,
+        "accuracy": 0.896,
+        "water": {
+          "iou": 0.7657657657657657,
+          "f1": 0.8673469387755102,
+          "precision": 0.8854166666666666,
+          "recall": 0.85
+        },
+        "background": {
+          "iou": 0.8424242424242424,
+          "f1": 0.9144736842105263,
+          "precision": 0.9025974025974026,
+          "recall": 0.9266666666666666
+        },
+        "macro_f1": 0.8909103114930182,
+        "weighted_f1": 0.8956229860365199,
+        "confusion_matrix_labels_0_1": [
+          [
+            139,
+            11
+          ],
+          [
+            15,
+            85
+          ]
+        ]
+      },
+      "Model_B": {
+        "row_count": 250,
+        "accuracy": 0.892,
+        "water": {
+          "iou": 0.7567567567567568,
+          "f1": 0.8615384615384616,
+          "precision": 0.8842105263157894,
+          "recall": 0.84
+        },
+        "background": {
+          "iou": 0.8373493975903614,
+          "f1": 0.9114754098360656,
+          "precision": 0.896774193548387,
+          "recall": 0.9266666666666666
+        },
+        "macro_f1": 0.8865069356872636,
+        "weighted_f1": 0.891500630517024,
+        "confusion_matrix_labels_0_1": [
+          [
+            139,
+            11
+          ],
+          [
+            16,
+            84
+          ]
+        ]
+      },
+      "Model_C": {
+        "row_count": 250,
+        "accuracy": 0.896,
+        "water": {
+          "iou": 0.7636363636363637,
+          "f1": 0.865979381443299,
+          "precision": 0.8936170212765957,
+          "recall": 0.84
+        },
+        "background": {
+          "iou": 0.8433734939759037,
+          "f1": 0.9150326797385621,
+          "precision": 0.8974358974358975,
+          "recall": 0.9333333333333333
+        },
+        "macro_f1": 0.8905060305909305,
+        "weighted_f1": 0.8954113604204569,
+        "confusion_matrix_labels_0_1": [
+          [
+            140,
+            10
+          ],
+          [
+            16,
+            84
+          ]
+        ]
+      }
+    }
+  },
+  "water_prediction_confidence": {
+    "Model_A": {
+      "min": 0.01566178877130485,
+      "median": 0.26761591729976797,
+      "max": 1.0
+    },
+    "Model_B": {
+      "min": 0.0,
+      "median": 0.44473935822120725,
+      "max": 1.0
+    },
+    "Model_C": {
+      "min": 0.0,
+      "median": 0.41751685128654015,
+      "max": 1.0
+    }
+  }
+}

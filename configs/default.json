@@ -1,0 +1,22 @@
+{
+  "random_seed": 42,
+  "inhouse_event_split": {
+    "train": ["case95", "case96", "case97"],
+    "validation": ["case99"],
+    "test": ["case98"]
+  },
+  "sen1_chip_split": {
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15
+  },
+  "random_forest": {
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "parameter_grid": [
+      {"n_estimators": 100, "max_depth": null, "min_samples_leaf": 1},
+      {"n_estimators": 200, "max_depth": null, "min_samples_leaf": 1},
+      {"n_estimators": 150, "max_depth": 20, "min_samples_leaf": 2},
+      {"n_estimators": 150, "max_depth": 30, "min_samples_leaf": 4}
+    ]
+  }
+}

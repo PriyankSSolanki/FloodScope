@@ -1,0 +1,267 @@
+{
+  "test_rows": 7750,
+  "model": "Model_C",
+  "false_positive_rows": 1160,
+  "false_negative_rows": 1077,
+  "errors_by_source": {
+    "InHouse_samples": {
+      "false_positives": 1081,
+      "false_negatives": 870
+    },
+    "Sen1Flood11_samples": {
+      "false_positives": 79,
+      "false_negatives": 207
+    }
+  },
+  "test_group_metrics": {
+    "InHouse_samples:case98": {
+      "row_count": 6000,
+      "accuracy": 0.6748333333333333,
+      "water": {
+        "iou": 0.4395288710140764,
+        "f1": 0.610656555577729,
+        "precision": 0.585982382229031,
+        "recall": 0.6375
+      },
+      "background": {
+        "iou": 0.5635346756152125,
+        "f1": 0.7208470453569895,
+        "precision": 0.7432871053408086,
+        "recall": 0.6997222222222222
+      },
+      "macro_f1": 0.6657518004673593,
+      "weighted_f1": 0.6767708494452853,
+      "confusion_matrix_labels_0_1": [
+        [
+          2519,
+          1081
+        ],
+        [
+          870,
+          1530
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:251323": {
+      "row_count": 250,
+      "accuracy": 0.804,
+      "water": {
+        "iou": 0.5377358490566038,
+        "f1": 0.6993865030674846,
+        "precision": 0.9047619047619048,
+        "recall": 0.57
+      },
+      "background": {
+        "iou": 0.7461139896373057,
+        "f1": 0.8545994065281899,
+        "precision": 0.7700534759358288,
+        "recall": 0.96
+      },
+      "macro_f1": 0.7769929547978373,
+      "weighted_f1": 0.7925142451439077,
+      "confusion_matrix_labels_0_1": [
+        [
+          144,
+          6
+        ],
+        [
+          43,
+          57
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:350244": {
+      "row_count": 250,
+      "accuracy": 0.82,
+      "water": {
+        "iou": 0.5871559633027523,
+        "f1": 0.7398843930635838,
+        "precision": 0.8767123287671232,
+        "recall": 0.64
+      },
+      "background": {
+        "iou": 0.7580645161290323,
+        "f1": 0.8623853211009175,
+        "precision": 0.7966101694915254,
+        "recall": 0.94
+      },
+      "macro_f1": 0.8011348570822506,
+      "weighted_f1": 0.813384949885984,
+      "confusion_matrix_labels_0_1": [
+        [
+          141,
+          9
+        ],
+        [
+          36,
+          64
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:354981": {
+      "row_count": 250,
+      "accuracy": 0.828,
+      "water": {
+        "iou": 0.6018518518518519,
+        "f1": 0.7514450867052023,
+        "precision": 0.8904109589041096,
+        "recall": 0.65
+      },
+      "background": {
+        "iou": 0.7675675675675676,
+        "f1": 0.8685015290519877,
+        "precision": 0.8022598870056498,
+        "recall": 0.9466666666666667
+      },
+      "macro_f1": 0.809973307878595,
+      "weighted_f1": 0.8216789521132736,
+      "confusion_matrix_labels_0_1": [
+        [
+          142,
+          8
+        ],
+        [
+          35,
+          65
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:486103": {
+      "row_count": 250,
+      "accuracy": 0.732,
+      "water": {
+        "iou": 0.44166666666666665,
+        "f1": 0.6127167630057804,
+        "precision": 0.726027397260274,
+        "recall": 0.53
+      },
+      "background": {
+        "iou": 0.6598984771573604,
+        "f1": 0.7951070336391437,
+        "precision": 0.7344632768361582,
+        "recall": 0.8666666666666667
+      },
+      "macro_f1": 0.703911898322462,
+      "weighted_f1": 0.7221509253857984,
+      "confusion_matrix_labels_0_1": [
+        [
+          130,
+          20
+        ],
+        [
+          47,
+          53
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:504150": {
+      "row_count": 250,
+      "accuracy": 0.92,
+      "water": {
+        "iou": 0.8130841121495327,
+        "f1": 0.8969072164948454,
+        "precision": 0.925531914893617,
+        "recall": 0.87
+      },
+      "background": {
+        "iou": 0.8773006134969326,
+        "f1": 0.934640522875817,
+        "precision": 0.9166666666666666,
+        "recall": 0.9533333333333334
+      },
+      "macro_f1": 0.9157738696853313,
+      "weighted_f1": 0.9195472003234283,
+      "confusion_matrix_labels_0_1": [
+        [
+          143,
+          7
+        ],
+        [
+          13,
+          87
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:527077": {
+      "row_count": 250,
+      "accuracy": 0.856,
+      "water": {
+        "iou": 0.6974789915966386,
+        "f1": 0.8217821782178217,
+        "precision": 0.8137254901960784,
+        "recall": 0.83
+      },
+      "background": {
+        "iou": 0.7844311377245509,
+        "f1": 0.8791946308724832,
+        "precision": 0.8851351351351351,
+        "recall": 0.8733333333333333
+      },
+      "macro_f1": 0.8504884045451524,
+      "weighted_f1": 0.8562296498106186,
+      "confusion_matrix_labels_0_1": [
+        [
+          131,
+          19
+        ],
+        [
+          17,
+          83
+        ]
+      ]
+    },
+    "Sen1Flood11_samples:826217": {
+      "row_count": 250,
+      "accuracy": 0.896,
+      "water": {
+        "iou": 0.7636363636363637,
+        "f1": 0.865979381443299,
+        "precision": 0.8936170212765957,
+        "recall": 0.84
+      },
+      "background": {
+        "iou": 0.8433734939759037,
+        "f1": 0.9150326797385621,
+        "precision": 0.8974358974358975,
+        "recall": 0.9333333333333333
+      },
+      "macro_f1": 0.8905060305909305,
+      "weighted_f1": 0.8954113604204569,
+      "confusion_matrix_labels_0_1": [
+        [
+          140,
+          10
+        ],
+        [
+          16,
+          84
+        ]
+      ]
+    }
+  },
+  "lowest_water_f1_groups": [
+    "InHouse_samples:case98",
+    "Sen1Flood11_samples:486103",
+    "Sen1Flood11_samples:251323",
+    "Sen1Flood11_samples:350244",
+    "Sen1Flood11_samples:354981"
+  ],
+  "confidence": {
+    "correct": {
+      "count": 5513,
+      "mean_water_probability": 0.4576178562848926,
+      "median_water_probability": 0.3852283023116582
+    },
+    "false_negative": {
+      "count": 1077,
+      "mean_water_probability": 0.29650964219349374,
+      "median_water_probability": 0.310118575447904
+    },
+    "false_positive": {
+      "count": 1160,
+      "mean_water_probability": 0.6436335698497969,
+      "median_water_probability": 0.623330665852111
+    }
+  },
+  "spatial_limit": "Rows have no coordinates or raster metadata; error tables and plots are tabular and are not spatial maps."
+}
