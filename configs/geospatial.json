@@ -1,0 +1,22 @@
+{
+  "random_seed": 42,
+  "train_countries": ["Ghana", "India", "Mekong", "Nigeria", "Pakistan", "Somalia", "Spain", "Sri-Lanka"],
+  "validation_country": "Paraguay",
+  "test_country": "USA",
+  "max_train_chips_per_country": 4,
+  "max_validation_chips": 8,
+  "max_test_chips": 8,
+  "pixels_per_class_per_train_chip": 2000,
+  "pixels_per_class_per_validation_chip": 2500,
+  "random_forest": {
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "parameter_grid": [
+      {"n_estimators": 100, "max_depth": null, "min_samples_leaf": 1},
+      {"n_estimators": 200, "max_depth": null, "min_samples_leaf": 1},
+      {"n_estimators": 150, "max_depth": 20, "min_samples_leaf": 2},
+      {"n_estimators": 150, "max_depth": 30, "min_samples_leaf": 4}
+    ]
+  }
+}
+
