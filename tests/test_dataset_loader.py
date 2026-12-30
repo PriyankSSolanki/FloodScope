@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from floodscope.data import DatasetValidationError, load_dataset
+from floodscope.features import build_feature_frame
 
 
 def write_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
@@ -70,6 +71,13 @@ class DatasetLoaderTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(DatasetValidationError, "schema mismatch"):
             load_dataset(self.root)
+
+    def test_engineered_ratio_is_computed_from_db_difference(self) -> None:
+        bundle = load_dataset(self.root)
+        frame = build_feature_frame(bundle.samples)
+        self.assertAlmostEqual(frame.loc[0, "vv_vh_db_difference"], 7.3)
+        self.assertAlmostEqual(frame.loc[0, "vv_vh_linear_power_ratio"], 10 ** (7.3 / 10))
+        self.assertNotIn("vv_vh_db_ratio", frame.columns)
 
 
 if __name__ == "__main__":
