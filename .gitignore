@@ -1,0 +1,11 @@
+# Source dataset samples and generated artifacts are not tracked.
+InHouse_samples/
+Sen1Flood11_samples/
+data/raw/
+data/processed/
+outputs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
